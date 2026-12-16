@@ -1,4 +1,5 @@
 import { google } from "@ai-sdk/google";
+import { metric } from "@vercel/functions";
 import { generateText } from "ai";
 import * as cheerio from "cheerio";
 
@@ -16,6 +17,9 @@ function cleanText(html: string) {
 }
 
 export async function POST(request: Request) {
+  const startedAt = performance.now();
+  let outcome: "success" | "error" = "error";
+
   try {
     const { url } = (await request.json()) as { url?: string };
     if (!url) return Response.json({ error: "Please enter a URL." }, { status: 400 });
@@ -51,9 +55,13 @@ export async function POST(request: Request) {
       prompt: `Summarize this webpage for a busy reader.\n\nURL: ${parsed.toString()}\n\nPAGE TEXT:\n${content}`,
     });
 
-    return Response.json({ summary: text, url: parsed.toString() });
+    outcome = "success";
+    return Response.json({ summary: text, url: parsed.toString(), content });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Something went wrong while reading that page.";
     return Response.json({ error: message }, { status: 500 });
+  } finally {
+    metric("pagebrief.summarize.requests", 1, { outcome });
+    metric("pagebrief.summarize.duration_ms", performance.now() - startedAt, { outcome });
   }
 }

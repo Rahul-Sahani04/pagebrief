@@ -6,6 +6,7 @@ PageBrief turns a webpage into a concise summary and a short list of key takeawa
 
 - Extracts readable page content and summarizes it with Gemini 2.5 Flash
 - Shows a concise summary with key takeaways
+- Lets you expand and inspect the cleaned page text used for the summary
 - Copies the result as plain text or Markdown
 - Responsive, keyboard-accessible interface
 
