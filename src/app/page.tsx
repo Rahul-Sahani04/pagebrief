@@ -51,9 +51,9 @@ export default function Home() {
         <div className="eyebrow"><span className="eyebrow-dot" /> A calmer way to browse</div>
         <h1>Turn any page into<br /><em>the essential.</em></h1>
         <p className="lede">Paste a link. Get the signal. Pagebrief reads the page so you can spend your time on what matters.</p>
+        <label className="url-label" htmlFor="page-url">Page URL</label>
         <form className="input-wrap" onSubmit={handleSubmit}>
-          <label className="sr-only" htmlFor="page-url">Webpage URL</label>
-          <div className="url-field"><span className="link-icon" aria-hidden="true">↗</span><input id="page-url" aria-describedby="url-hint" type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com/article" autoComplete="url" inputMode="url" /></div>
+          <div className="url-field"><input id="page-url" aria-describedby="url-hint" type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com/article" autoComplete="url" inputMode="url" /></div>
           <button type="submit" disabled={loading}>{loading ? <><span className="spinner" aria-hidden="true" /> Reading...</> : <>Summarize <ArrowIcon /></>}</button>
         </form>
         <div className="hint" id="url-hint"><span aria-hidden="true">✦</span> Works best with articles, essays, and documentation</div>
