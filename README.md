@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PageBrief
 
-## Getting Started
+PageBrief turns a webpage into a concise summary and a short list of key takeaways. Paste a public article, essay, or documentation URL and get a clear readout powered by Google Gemini.
 
-First, run the development server:
+## Features
+
+- Extracts readable page content and summarizes it with Gemini 2.5 Flash
+- Shows a concise summary with key takeaways
+- Copies the result as plain text or Markdown
+- Responsive, keyboard-accessible interface
+
+## Requirements
+
+- Node.js 22 or later
+- npm
+- A Google Generative AI API key ([create one in Google AI Studio](https://aistudio.google.com/apikey))
+
+## Run locally
+
+1. Install dependencies:
+
+   ```bash
+   npm ci
+   ```
+
+2. Create your local environment file:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. Add your API key to `.env.local`:
+
+   ```dotenv
+   GOOGLE_GENERATIVE_AI_API_KEY=your_api_key_here
+   ```
+
+   Keep `.env.local` private; it is ignored by Git. Never commit API keys.
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run lint` | Run ESLint on application source |
+| `npm run build` | Create an optimized production build |
+| `npm start` | Serve the production build locally |
+
+## Deploy to Vercel
+
+1. Import the repository into [Vercel](https://vercel.com/new), or deploy from the CLI:
+
+   ```bash
+   npx vercel
+   ```
+
+2. Add `GOOGLE_GENERATIVE_AI_API_KEY` to the Vercel project's environment variables for the environments you plan to use.
+3. Deploy to production when ready:
+
+   ```bash
+   npx vercel --prod
+   ```
+
+## Push to GitHub
+
+Create a GitHub repository, then set it as this repository's remote and push the `main` branch:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git remote add origin https://github.com/<your-account>/<your-repository>.git
+git push -u origin main
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Do not commit `.env.local`, API keys, or other credentials.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js](https://nextjs.org/) App Router
+- [React](https://react.dev/) and TypeScript
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Vercel AI SDK](https://ai-sdk.dev/) with Google Gemini
+- [Cheerio](https://cheerio.js.org/) for readable page-text extraction
